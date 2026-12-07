@@ -196,7 +196,7 @@ Atendemos Campinas, Valinhos, Vinhedo, Paulínia, Sumaré, Hortolândia e Indaia
  "service": "Cálculo de demanda e estudo de carga",
  "wa": "Olá! Vim pelo site e quero saber se minha instalação suporta mais carga.",
  "hero": {"src": "/img/calculo-demanda-estudo-carga-campinas.webp", "alt": "Cálculo de demanda e estudo de carga em Campinas: quadro de medição e distribuição de condomínio"},
- "img": {"src": "/img/quadro-eletrico-estudo-de-carga-campinas.webp", "alt": "Quadro elétrico avaliado em estudo de carga pela Proteus em Campinas", "cap": "Quadro avaliado pela equipe da Proteus."},
+ "img": {"src": "/img/obras/quadro-de-distribuicao-campinas.webp", "alt": "Quadro de distribuição avaliado em estudo de carga pela Proteus em Campinas", "cap": "Quadro de distribuição montado pela equipe da Proteus."},
  "body": """
 ## O que é o cálculo de demanda
 

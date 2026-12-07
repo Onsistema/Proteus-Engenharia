@@ -14,7 +14,7 @@ from content import *          # noqa
 from posts import POSTS        # noqa
 from condo_pages import CONDO  # noqa
 try:
-    from photos import PHOTOS, WORKS   # fotos reais (Instagram)
+    from photos import PHOTOS, WORKS   # fotos reais de obras
 except ImportError:
     PHOTOS, WORKS = {}, []
 
@@ -148,7 +148,7 @@ def head(title, desc, path, image=None, schemas=(), og_type="website", body=""):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=8">{js}</head><body class="{body}">
+<link rel="stylesheet" href="/assets/site.css?v=9">{js}</head><body class="{body}">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>'''
 
 def header(active=""):
@@ -304,8 +304,8 @@ def works_grid(limit=None, cls="works"):
     if not items: return ""
     return f'<div class="{cls}">' + "".join(f'<figure>{img_tag(w, w=600, h=800)}<figcaption>{E(w["caption"])}</figcaption></figure>' for w in items) + '</div>'
 
-def reel(codes):
-    items = [w for c in codes for w in WORKS if w["src"].endswith(c + ".jpg")]
+def reel(names):
+    items = [w for n in names for w in WORKS if f"/{n}-campinas.webp" in w["src"] or f"-{n}-campinas.webp" in w["src"]]
     return '<div class="reel">' + "".join(f'<figure>{img_tag(w, w=600, h=800)}<figcaption>{E(w["caption"])}</figcaption></figure>' for w in items) + '</div>'
 
 def page_hero(items, title, lead, img=None, cta=None):
@@ -377,7 +377,7 @@ def page_home():
 
 <section class="sec dark on-dark" id="trabalhos"><div class="wrap">
 <div class="sec-head"><div><span class="label">Do canteiro</span><h2>Obras recentes.</h2></div><p>Registros feitos pela equipe durante as instalações. Mais no nosso Instagram.</p></div>
-{reel(["C2FuAUQx2uC", "CdbsR9lglt2", "B2xC8ibFQ1Y", "C2P3LykAl_z", "Cvvu8NbsRw1", "CSFSiO5FNCY"])}
+{reel(["byd", "quadro-de-distribuicao", "camera-de-seguranca-intelbras", "armario-tecnico-rede-cftv", "fechadura-eletroima-controle-de-acesso", "quadro-comando-bombas"])}
 <div class="reel-foot"><a class="textlink" href="/trabalhos/">Ver todas as obras</a><a class="textlink" href="{INSTAGRAM}" target="_blank" rel="noopener">@proteus_engenharia</a></div>
 </div></section>
 

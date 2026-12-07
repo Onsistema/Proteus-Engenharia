@@ -351,3 +351,5 @@ p+p{margin-top:1em}
 .feature-ph .real-tag{position:absolute;left:20px;bottom:20px;background:rgba(20,21,24,.8);color:#fff;font-size:.82rem;padding:8px 12px;letter-spacing:.02em}
 @media (max-width:900px){.feature-ph.ev-pair img{min-height:380px}}
 @media (max-width:620px){.ev-gallery{grid-template-columns:1fr 1fr}}
+.reel img{filter:saturate(.92)}
+.works figure{aspect-ratio:3/4}
