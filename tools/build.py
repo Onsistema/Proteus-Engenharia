@@ -148,7 +148,7 @@ def head(title, desc, path, image=None, schemas=(), og_type="website", body=""):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=7">{js}</head><body class="{body}">
+<link rel="stylesheet" href="/assets/site.css?v=8">{js}</head><body class="{body}">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>'''
 
 def header(active=""):
@@ -355,10 +355,10 @@ def page_home():
 <ul class="ticks"><li>Central certificada, aterramento próprio e placas de advertência conforme a Lei 13.477/2017</li><li>Integração com alarme, sirene e aviso no celular</li><li>Hastes e fios alinhados ao desenho do muro</li><li>Manutenção preventiva: poda, isoladores, tensão e aterramento</li></ul>
 <div class="row"><a class="btn" href="/servicos/cerca-eletrica/">Conhecer o serviço</a><a class="btn line" href="{wa("Olá, Proteus! Gostaria de orçamento para cerca elétrica.")}" target="_blank" rel="noopener">Orçar cerca elétrica</a></div></div></section>
 
-<section class="feature rev on-dark"><div class="feature-ph">{img_tag(hi("ev"), w=1400, h=933)}</div>
+<section class="feature rev on-dark"><div class="feature-ph ev-pair">{img_tag({"src": "/img/carregador-real-byd-campinas.webp", "alt": "Carregador de carro elétrico BYD instalado pela Proteus em Campinas e região"}, w=900, h=1195)}{img_tag({"src": "/img/carregador-real-weg-campinas.webp", "alt": "Carregador WEG instalado pela Proteus com quadro de proteção, Campinas e região"}, w=900, h=1195)}<span class="real-tag">Instalações reais da Proteus</span></div>
 <div class="feature-tx"><span class="label">Mobilidade elétrica</span><h2>Carregador para carro elétrico em casa ou no condomínio.</h2>
 <p class="lead">Avaliamos o padrão de entrada e o quadro, dimensionamos o circuito e instalamos o wallbox de qualquer marca, com proteção completa.</p>
-<ul class="ticks"><li>BYD, Volvo, Porsche, GWM e outras marcas</li><li>Circuito exclusivo com disjuntor e DR</li><li>Apoio na aprovação junto ao condomínio</li></ul>
+<ul class="ticks"><li>BYD, WEG, Volvo, Porsche, GWM e outras marcas</li><li>Circuito exclusivo com disjuntor e DR</li><li>Apoio na aprovação junto ao condomínio</li></ul>
 <div class="row"><a class="btn brass" href="/instalacao-carregador-carro-eletrico-campinas/">Saiba mais</a></div></div></section>
 
 <section class="sec stone" id="condominios"><div class="wrap">
@@ -558,6 +558,13 @@ def page_condo(c):
     if c.get("img"):
         im = c["img"]
         fig = f'<figure class="prose-fig">{img_tag(im, w=1200, h=800)}<figcaption>{E(im["cap"])}</figcaption></figure>'
+    if c.get("gallery"):
+        from photos import EV_REAL
+        ev = {n: (cap, alt) for n, cap, alt in EV_REAL}
+        figs = "".join(f'<figure>{img_tag({"src": f"/img/carregador-real-{n}-campinas.webp", "alt": ev[n][1]}, w=900, h=1195)}<figcaption>{E(ev[n][0])}</figcaption></figure>' for n in c["gallery"])
+        fig = ('<div class="real-head"><h2 id="instalacoes-reais">Instalações feitas pela Proteus</h2>'
+               '<p>Fotos reais de carregadores que instalamos em casas e condomínios da região. Cada um com circuito exclusivo, quadro de proteção e ART.</p></div>'
+               f'<div class="ev-gallery">{figs}</div>')
     content = md(c["body"]).replace("<p>[[CTA]]</p>", cta).replace("<p>[[IMG]]</p>", fig)
     crea = ('<p class="crea-note"><strong>Responsabilidade técnica:</strong> todo serviço é executado sob responsabilidade de '
             'engenheiro eletricista com registro no CREA, com ART emitida para cada trabalho.</p>')

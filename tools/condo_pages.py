@@ -13,8 +13,9 @@ CONDO = [
  "lead": "Wallbox em casa, na vaga do condomínio ou em ponto coletivo. Engenheiro eletricista com CREA, ART em todo serviço e instalação dentro da Lei 18.403/2026 e da IT-41 dos Bombeiros.",
  "service": "Instalação de carregador de carro elétrico",
  "wa": "Olá! Vim pelo site e quero orçamento para instalar carregador de carro elétrico.",
- "hero": {"src": "/img/carregador-carro-eletrico-campinas.webp", "alt": "Instalação de carregador de carro elétrico em Campinas: wallbox carregando veículo na garagem"},
- "img": {"src": "/img/wallbox-condominio-campinas.webp", "alt": "Carregador de carro elétrico (wallbox) instalado em garagem de condomínio em Campinas", "cap": "Circuito exclusivo, proteção correta e acabamento limpo na parede da garagem."},
+ "hero": {"src": "/img/carregador-carro-eletrico-campinas-real.webp", "alt": "Instalação de carregador de carro elétrico em Campinas: carregadores instalados pela Proteus"},
+ "img": None,
+ "gallery": ["byd", "weg", "coluna", "quadro", "externo", "porsche"],
  "body": """
 ## Carregador em casa: o que a gente verifica antes de instalar
 

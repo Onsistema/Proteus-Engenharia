@@ -40,6 +40,19 @@ for code, cap, alt, svcs in _ALL:
     for s in svcs:  # primeira foto encontrada vira a foto do serviço
         PHOTOS.setdefault(s, item)
 
+# fotos reais de carregadores (pasta do Douglas), em site/img
+EV_REAL = [
+    ("byd", "Wallbox BYD com quadro de proteção dedicado", "Carregador de carro elétrico BYD instalado pela Proteus, com quadro de proteção, em Campinas e região"),
+    ("weg", "Wallbox WEG com quadro DR e DPS ao lado", "Carregador WEG WEMOB instalado pela Proteus em garagem, Campinas e região"),
+    ("coluna", "Carregador em coluna, junto ao portão", "Carregador de carro elétrico instalado em coluna com quadro no topo, Campinas e região"),
+    ("quadro", "Quadro com DR, DPS e disjuntor exclusivos", "Quadro de proteção do carregador veicular com DR e DPS, instalação Proteus em Campinas"),
+    ("externo", "Garagem externa com eletroduto aparente alinhado", "Carregador veicular em garagem externa com eletroduto e quadro de proteção, Campinas e região"),
+    ("porsche", "Ponto de recarga com tomada industrial", "Ponto de recarga veicular com tomada industrial e quadro de proteção, instalação Proteus em Campinas"),
+]
+for n, cap, alt in EV_REAL:
+    WORKS.insert(0, {"src": f"/img/carregador-real-{n}-campinas.webp", "alt": alt, "caption": cap, "services": ["carregador-veicular"], "real": True})
+WORKS[:6] = WORKS[:6][::-1]
+
 def _pick(key, code):
     if _have(code):
         PHOTOS[key] = next(w for w in WORKS if w["src"].endswith(code + ".jpg"))
