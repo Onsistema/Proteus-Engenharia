@@ -90,7 +90,7 @@ Muitos condomínios já estão aprovando regras internas para isso. Ter um proje
 ## Quanto tempo leva
 Em uma casa com quadro em bom estado, a instalação costuma levar um dia. Quando é preciso aumento de carga ou aprovação do condomínio, o prazo depende dessas etapas.
 
-A Proteus instala carregadores de todas as marcas (BYD, Porsche, Volvo, GWM e outras) em Campinas e região. Veja como funciona na página de [instalação de carregador para carro elétrico](/servicos/carregador-veicular/).
+A Proteus instala carregadores de todas as marcas (BYD, Porsche, Volvo, GWM e outras) em Campinas e região. Veja como funciona na página de [instalação de carregador para carro elétrico](/instalacao-carregador-carro-eletrico-campinas/).
 """},
 {
 "slug": "cerca-eletrica-regras-manutencao",

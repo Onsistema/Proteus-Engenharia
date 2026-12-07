@@ -12,6 +12,7 @@ TOOLS = ROOT / "tools"
 import sys; sys.path.insert(0, str(TOOLS))
 from content import *          # noqa
 from posts import POSTS        # noqa
+from condo_pages import CONDO  # noqa
 try:
     from photos import PHOTOS, WORKS   # fotos reais (Instagram)
 except ImportError:
@@ -67,6 +68,9 @@ def photo(key, fallback_slug=None):
     if slug == "carregador-veicular":
         slug = "instalacoes-eletricas"
     return {"src": f"/imagens/{slug}-servico-ilustrativo.jpg", "alt": "Imagem ilustrativa", "real": False}
+
+def svc_url(slug):
+    return "/instalacao-carregador-carro-eletrico-campinas/" if slug == "carregador-veicular" else f"/servicos/{slug}/"
 
 def wa(text):
     return f"https://wa.me/{WA}?text={quote(text)}"
@@ -144,14 +148,16 @@ def head(title, desc, path, image=None, schemas=(), og_type="website", body=""):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=6">{js}</head><body class="{body}">
+<link rel="stylesheet" href="/assets/site.css?v=7">{js}</head><body class="{body}">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>'''
 
 def header(active=""):
     cols = ""
     for g, label, _ in GROUPS:
-        links = "".join(f'<a href="/servicos/{s["slug"]}/">{E(s["short"])}</a>' for s in services if s["group"] == g)
+        links = "".join(f'<a href="{svc_url(s["slug"])}">{E(s["short"])}</a>' for s in services if s["group"] == g)
         cols += f'<div><h4>{label}</h4>{links}</div>'
+    cl = "".join(f'<a href="/{c["slug"]}/">{E(c["short"])}</a>' for c in CONDO if not c["slug"].startswith("instalacao-carregador"))
+    cols += f'<div><h4>Condomínios</h4>{cl}</div>'
     cur = lambda k: ' aria-current="page"' if active == k else ""
     return f'''<header class="top"><div class="wrap top-row">
 <a class="brand" href="/" aria-label="Proteus Instalações e Projetos, página inicial"><img src="/assets/mark.svg" alt="" width="40" height="44"><span><b>Proteus</b><small>Instalações e Projetos</small></span></a>
@@ -168,8 +174,8 @@ def header(active=""):
 <button class="menu-btn" type="button" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><span></span></button>
 </div></header><main id="conteudo">'''
 
-def footer():
-    svc = "".join(f'<a href="/servicos/{s["slug"]}/">{E(s["short"])}</a>' for s in services[:8])
+def footer(wa_text="Olá, Proteus! Encontrei vocês pelo site e gostaria de um orçamento."):
+    svc = "".join(f'<a href="{svc_url(s["slug"])}">{E(s["short"])}</a>' for s in services[:8])
     ar = "".join(f'<a href="/atendimento/{a["slug"]}/">{E(a["name"])}</a>' for a in AREAS)
     return f'''</main><footer class="foot"><div class="wrap">
 <div class="foot-grid">
@@ -183,7 +189,7 @@ def footer():
 </div>
 <div class="foot-bottom"><span>© {YEAR} Proteus Instalações e Projetos · Campinas, SP</span><span><a href="/blog/">Blog</a> · <a href="/sitemap.xml">Mapa do site</a></span></div>
 </div></footer>
-<a class="wa-float" href="{wa("Olá, Proteus! Encontrei vocês pelo site e gostaria de um orçamento.")}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">{I["wa"]}<span>WhatsApp</span></a>
+<a class="wa-float" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">{I["wa"]}<span>WhatsApp</span></a>
 <script src="/assets/site.js?v=4" defer></script></body></html>'''
 
 def faq_block(faqs):
@@ -270,7 +276,7 @@ def discipline_cards(subset=None, img_keys=None):
     for g, _, _ in GROUPS:
         items = [s for s in services if s["group"] == g and (subset is None or s["slug"] in subset)]
         if not items: continue
-        li = "".join(f'<li><a href="/servicos/{s["slug"]}/">{E(s["short"])}{I["arrow"]}</a></li>' for s in items)
+        li = "".join(f'<li><a href="{svc_url(s["slug"])}">{E(s["short"])}{I["arrow"]}</a></li>' for s in items)
         out += f'''<div class="discipline"><div class="ph">{img_tag(hi(imgs[g]), w=800, h=1000)}</div>
 <h3>{titles[g]}</h3><p>{blurbs[g]}</p><ul>{li}</ul></div>'''
     return f'<div class="disciplines">{out}</div>'
@@ -353,7 +359,15 @@ def page_home():
 <div class="feature-tx"><span class="label">Mobilidade elétrica</span><h2>Carregador para carro elétrico em casa ou no condomínio.</h2>
 <p class="lead">Avaliamos o padrão de entrada e o quadro, dimensionamos o circuito e instalamos o wallbox de qualquer marca, com proteção completa.</p>
 <ul class="ticks"><li>BYD, Volvo, Porsche, GWM e outras marcas</li><li>Circuito exclusivo com disjuntor e DR</li><li>Apoio na aprovação junto ao condomínio</li></ul>
-<div class="row"><a class="btn brass" href="/servicos/carregador-veicular/">Saiba mais</a></div></div></section>
+<div class="row"><a class="btn brass" href="/instalacao-carregador-carro-eletrico-campinas/">Saiba mais</a></div></div></section>
+
+<section class="sec stone" id="condominios"><div class="wrap">
+<div class="sec-head"><div><span class="label">Para síndicos e administradoras</span><h2>Serviços para condomínios.</h2></div><p>Carro elétrico na garagem, AVCB e para-raios: o que mudou em 2026 e o que o prédio precisa ter em dia, com engenheiro responsável e ART.</p></div>
+{condo_cards()}
+<div class="guide"><div><span class="label">Material gratuito</span><h3>Guia do síndico 2027</h3>
+<p>O resumo do que mudou com a Lei 18.403/2026, a IT-41 e a NBR 5419:2026, e um checklist do que o condomínio precisa revisar antes de renovar o AVCB.</p></div>
+<a class="btn wa" href="{wa("Olá! Quero receber o Guia do Síndico 2027.")}" target="_blank" rel="noopener">{I["wa"]}Receber o guia no WhatsApp</a></div>
+</div></section>
 
 <section class="feature" id="arquitetos"><div class="feature-ph">{img_tag(hi("projeto2"), w=1400, h=933)}</div>
 <div class="feature-tx"><span class="label">Para arquitetos e construtoras</span><h2>Um parceiro técnico que respeita o seu projeto.</h2>
@@ -392,7 +406,7 @@ def page_home():
     write("/", body + footer())
 
 def page_service(s):
-    path = f'/servicos/{s["slug"]}/'
+    path = svc_url(s["slug"])
     p = photo(s["slug"])
     items = [("Início", "/"), ("Serviços", "/servicos/"), (s["short"], path)]
     faqs = s["faqs"] + [{"q": t["q"], "a": t["a"]} for t in s["topics"] if t["q"].endswith("?")][:2]
@@ -405,7 +419,7 @@ def page_service(s):
     rel_posts = [x for x in POSTS_SORTED if s["slug"] in x["services"]][:3]
     rel_posts_html = ('<div class="box"><h3>Leia também</h3><ul>' + "".join(f'<li><a href="/blog/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel_posts) + '</ul></div>') if rel_posts else ""
     same = [x for x in services if x["group"] == s["group"] and x["slug"] != s["slug"]][:5]
-    same_html = '<div class="box"><h3>Outros serviços</h3><ul>' + "".join(f'<li><a href="/servicos/{x["slug"]}/">{E(x["short"])}</a></li>' for x in same) + '</ul></div>'
+    same_html = '<div class="box"><h3>Outros serviços</h3><ul>' + "".join(f'<li><a href="{svc_url(x["slug"])}">{E(x["short"])}</a></li>' for x in same) + '</ul></div>'
     areas_links = ", ".join(f'<a href="/atendimento/{a["slug"]}/">{E(a["name"])}</a>' for a in AREAS)
     W = wa(f"Olá, Proteus! Gostaria de orçamento para {s['name']}.")
     hero_img = p if p["src"].startswith("/img/") else (p if p.get("real") else dict(p, alt=s["img_alt"]))
@@ -486,7 +500,7 @@ def page_post(p):
     content = md(p["body"])
     toc = re.findall(r'<h2 id="(.+?)">(.+?)</h2>', content)
     toc_html = '<div class="box toc"><h3>Neste artigo</h3>' + "".join(f'<a href="#{i}">{re.sub("<.+?>","",t)}</a>' for i, t in toc) + '</div>'
-    svc_html = '<div class="box"><h3>Serviços relacionados</h3><ul>' + "".join(f'<li><a href="/servicos/{x}/">{E(SV[x]["short"])}</a></li>' for x in p["services"]) + '</ul></div>'
+    svc_html = '<div class="box"><h3>Serviços relacionados</h3><ul>' + "".join(f'<li><a href="{svc_url(x)}">{E(SV[x]["short"])}</a></li>' for x in p["services"]) + '</ul></div>'
     from datetime import date
     d = date.fromisoformat(p["date"])
     months = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]
@@ -518,20 +532,67 @@ def page_works():
     write("/trabalhos/", body + footer())
     return True
 
+def condo_links(exclude=None):
+    out = "".join(f'<li><a href="/{c["slug"]}/">{E(c["short"])}</a></li>' for c in CONDO if c["slug"] != exclude)
+    return f'<div class="box"><h3>Serviços para condomínios</h3><ul>{out}<li><a href="/">Página inicial da Proteus</a></li></ul></div>'
+
+def condo_cards():
+    out = ""
+    for c in CONDO:
+        out += f'<a class="condo-card" href="/{c["slug"]}/"><h3>{E(c["short"])}</h3><p>{E(c["card"])}</p><span>Ver o serviço{I["arrow"]}</span></a>'
+    return f'<div class="condo-cards">{out}</div>'
+
+def page_condo(c):
+    path = f'/{c["slug"]}/'
+    items = [("Início", "/"), (c["short"], path)]
+    W = wa(c["wa"])
+    cities = ["Campinas", "Valinhos", "Vinhedo", "Paulínia", "Sumaré", "Hortolândia", "Indaiatuba"]
+    service = {"@context": "https://schema.org", "@type": "Service", "name": c["service"] + " em Campinas", "serviceType": c["service"],
+               "description": c["desc"], "provider": {"@id": BASE + "/#empresa"}, "url": BASE + path, "image": BASE + c["hero"]["src"],
+               "areaServed": [{"@type": "City", "name": n} for n in cities]}
+    schemas = [org(), service, faq_schema(c["faqs"]), crumbs_schema(items)]
+    cta = ('<div class="cta-band mid"><div><h2>Quer um orçamento?</h2><p>Mande fotos do quadro ou conte o que precisa. '
+           'Respondemos pelo WhatsApp com as próximas etapas.</p></div>'
+           f'<a class="btn wa" href="{W}" target="_blank" rel="noopener">{I["wa"]}Chamar no WhatsApp</a></div>')
+    fig = ""
+    if c.get("img"):
+        im = c["img"]
+        fig = f'<figure class="prose-fig">{img_tag(im, w=1200, h=800)}<figcaption>{E(im["cap"])}</figcaption></figure>'
+    content = md(c["body"]).replace("<p>[[CTA]]</p>", cta).replace("<p>[[IMG]]</p>", fig)
+    crea = ('<p class="crea-note"><strong>Responsabilidade técnica:</strong> todo serviço é executado sob responsabilidade de '
+            'engenheiro eletricista com registro no CREA, com ART emitida para cada trabalho.</p>')
+    region = '<p class="region">Atendemos em ' + ", ".join(cities[:-1]) + " e " + cities[-1] + ".</p>"
+    body = head(c["title"], c["desc"], path, image=c["hero"]["src"], schemas=schemas) + header()
+    body += page_hero(items, c["h1"], E(c["lead"]), c["hero"],
+                      f'<a class="btn wa" href="{W}" target="_blank" rel="noopener">{I["wa"]}Pedir orçamento no WhatsApp</a>'
+                      '<a class="btn line-light" href="#detalhes">Entender o serviço</a>')
+    body += (f'<section class="sec" id="detalhes"><div class="wrap layout"><article class="prose">{content}{crea}'
+             f'<h2 id="perguntas-frequentes">Perguntas frequentes</h2>{faq_block(c["faqs"])}'
+             '<div class="cta-band"><div><h2>Vamos resolver isso?</h2><p>Atendimento em Campinas e região, com engenheiro responsável e ART.</p></div>'
+             f'<a class="btn brass" href="{W}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>{region}</article>'
+             '<aside class="aside"><div class="box dark"><h3>Orçamento rápido</h3><p>Envie fotos do quadro, da garagem ou do prédio. Respondemos com as próximas etapas.</p>'
+             f'<a class="btn wa" href="{W}" target="_blank" rel="noopener">{I["wa"]}Falar no WhatsApp</a></div>'
+             f'{condo_links(c["slug"])}</aside></div></section>')
+    write(path, body + footer(c["wa"]))
+
+
 def sitemap(has_works):
-    urls = [("/", "1.0"), ("/servicos/", "0.9")] + [(f'/servicos/{s["slug"]}/', "0.9") for s in services] + \
+    urls = [("/", "1.0"), ("/servicos/", "0.9")] + [(svc_url(s["slug"]), "0.9") for s in services if s["slug"] != "carregador-veicular"] + \
+           [(f"/{c['slug']}/", "0.9") for c in CONDO] + \
            [("/atendimento/", "0.7")] + [(f'/atendimento/{a["slug"]}/', "0.8") for a in AREAS] + \
            [("/blog/", "0.7")] + [(f'/blog/{p["slug"]}/', "0.6") for p in POSTS_SORTED]
     if has_works: urls.insert(2, ("/trabalhos/", "0.7"))
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-          "".join(f"<url><loc>{BASE}{u}</loc><lastmod>2026-11-21</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
+          "".join(f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-07</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(xml, encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     return len(urls)
 
 if __name__ == "__main__":
     page_home(); page_services_index(); page_areas_index(); page_blog_index()
-    for s in services: page_service(s)
+    for s in services:
+        if s["slug"] != "carregador-veicular": page_service(s)
+    for c in CONDO: page_condo(c)
     for a in AREAS: page_area(a)
     for p in POSTS: page_post(p)
     hw = page_works()

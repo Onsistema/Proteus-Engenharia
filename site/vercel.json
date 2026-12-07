@@ -57,6 +57,18 @@
     {
       "source": "/imagens/manutencao-de-computadores-servico-ilustrativo.jpg",
       "destination": "https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    },
+    {
+      "source": "/img/laudo-spda-para-raios-campinas.webp",
+      "destination": "https://images.pexels.com/photos/27772144/pexels-photo-27772144.jpeg?auto=compress&cs=tinysrgb&w=1800&fm=webp"
+    },
+    {
+      "source": "/img/atestado-eletrico-avcb-campinas.webp",
+      "destination": "https://images.pexels.com/photos/10871929/pexels-photo-10871929.jpeg?auto=compress&cs=tinysrgb&w=1800&fm=webp"
+    },
+    {
+      "source": "/img/calculo-demanda-estudo-carga-campinas.webp",
+      "destination": "https://images.pexels.com/photos/28265032/pexels-photo-28265032.jpeg?auto=compress&cs=tinysrgb&w=1800&fm=webp"
     }
   ],
   "redirects": [
@@ -69,6 +81,16 @@
         }
       ],
       "destination": "https://proteusengenharia.com.br/$1",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/carregador-veicular/",
+      "destination": "/instalacao-carregador-carro-eletrico-campinas/",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/carregador-veicular",
+      "destination": "/instalacao-carregador-carro-eletrico-campinas/",
       "permanent": true
     }
   ]
