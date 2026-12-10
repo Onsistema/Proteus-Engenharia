@@ -77,6 +77,7 @@ def wa(text):
 
 # ---------- ícones ----------
 I = {
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
  "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
  "chev": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
  "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -114,7 +115,7 @@ def org():
         "@context": "https://schema.org", "@type": "Electrician", "@id": BASE + "/#empresa",
         "name": "Proteus Instalações e Projetos", "url": BASE + "/",
         "logo": BASE + "/assets/mark.svg", "image": BASE + "/assets/og.jpg",
-        "telephone": PHONE_E164, "foundingDate": "2019-04",
+        "telephone": PHONE_E164, "email": "contato@proteusengenharia.com.br", "foundingDate": "2019-04",
         "description": "Engenharia elétrica, instalações, câmeras de segurança, controle de acesso, cerca elétrica, redes e carregadores para carro elétrico em Campinas e região.",
         "address": {"@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR"},
         "areaServed": [{"@type": "City", "name": n} for n in ["Campinas", "Valinhos", "Vinhedo", "Paulínia", "Sumaré", "Hortolândia", "Indaiatuba"]] +
@@ -183,7 +184,7 @@ def footer(wa_text="Olá, Proteus! Encontrei vocês pelo site e gostaria de um o
 <p>Engenharia elétrica, segurança eletrônica e redes em Campinas e região, desde 2019. Atendimento no endereço do cliente.</p></div>
 <div><b>Serviços</b>{svc}<a href="/servicos/">Todos os serviços</a></div>
 <div><b>Onde atendemos</b>{ar}</div>
-<div><b>Contato</b><a href="{wa("Olá, Proteus!")}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a href="tel:{PHONE_E164}">Ligar</a>
+<div><b>Contato</b><a href="{wa("Olá, Proteus!")}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a href="tel:{PHONE_E164}">Ligar</a><a href="mailto:contato@proteusengenharia.com.br">contato@proteusengenharia.com.br</a>
 <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a>
 <span style="display:block;padding:4px 0">Seg a sex, 7h às 19h<br>Sáb, 9h às 12h</span></div>
 </div>
@@ -203,6 +204,7 @@ def contact_section(preset=""):
 <p class="lead">A gente responde pelo WhatsApp com as próximas etapas: perguntas, fotos que ajudam ou uma visita, se for o caso.</p>
 <div class="contact-lines">
 <a href="{wa("Olá, Proteus!")}" target="_blank" rel="noopener">{I["wa"]}{PHONE} (WhatsApp)</a>
+<a href="mailto:contato@proteusengenharia.com.br">{I["mail"]}contato@proteusengenharia.com.br</a>
 <span>{I["pin"]}Campinas, Valinhos, Vinhedo, Paulínia, Sumaré, Hortolândia, Indaiatuba e região</span>
 <span>{I["clock"]}Seg a sex, 7h às 19h · Sáb, 9h às 12h</span>
 </div></div>
