@@ -136,6 +136,13 @@ def faq_schema(faqs):
         {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faqs]}
 
 # ---------- layout ----------
+# Meta Pixel "Proteus" (BM Kronos Marketing Digital). PageView em todas as paginas
+# e evento Contact em qualquer clique no WhatsApp ou no telefone.
+META_PIXEL_ID = "280298526328591"
+META_PIXEL = f'''<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');
+document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('wa.me')>-1||h.indexOf('api.whatsapp.com')>-1||h.indexOf('tel:')===0){{fbq('track','Contact')}}}},true);</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1" alt=""></noscript>'''
+
 def head(title, desc, path, image=None, schemas=(), og_type="website", body=""):
     url = BASE + path
     img = image if image and image.startswith("http") else BASE + (image or "/assets/og.jpg")
@@ -149,7 +156,7 @@ def head(title, desc, path, image=None, schemas=(), og_type="website", body=""):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=9">{js}</head><body class="{body}">
+<link rel="stylesheet" href="/assets/site.css?v=9">{js}{META_PIXEL}</head><body class="{body}">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>'''
 
 def header(active=""):
