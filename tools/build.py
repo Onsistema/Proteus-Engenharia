@@ -179,6 +179,7 @@ def header(active=""):
 <nav class="nav" id="nav" aria-label="Principal">
 <div class="drop"><button type="button" aria-expanded="false" aria-controls="mega">Serviços {I["chev"]}</button><div class="mega" id="mega">{cols}<a class="all" href="/servicos/">Ver todos os serviços</a></div></div>
 <a href="/trabalhos/"{cur("trabalhos")}>Obras</a>
+<a href="/casos/"{cur("casos")}>Casos reais</a>
 <a href="/sobre/"{cur("sobre")}>Sobre</a>
 <a href="/#arquitetos">Arquitetos</a>
 <a href="/atendimento/"{cur("atendimento")}>Onde atendemos</a>
@@ -204,7 +205,7 @@ def footer(wa_text="Olá, Proteus! Encontrei vocês pelo site e gostaria de um o
 <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a><a href="{GOOGLE_MAPS}" target="_blank" rel="noopener">Avaliações no Google</a>
 <span style="display:block;padding:4px 0">Seg a sex, 7h às 19h<br>Sáb, 9h às 12h</span></div>
 </div>
-<div class="foot-bottom"><span>© {YEAR} Proteus Instalações e Projetos · Campinas, SP</span><span><a href="/sobre/">Sobre</a> · <a href="/blog/">Blog</a> · <a href="/sitemap.xml">Mapa do site</a></span></div>
+<div class="foot-bottom"><span>© {YEAR} Proteus Instalações e Projetos · Campinas, SP</span><span><a href="/casos/">Casos reais</a> · <a href="/sobre/">Sobre</a> · <a href="/blog/">Blog</a> · <a href="/sitemap.xml">Mapa do site</a></span></div>
 </div></footer>
 <a class="wa-float" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">{I["wa"]}<span>WhatsApp</span></a>
 <script src="/assets/site.js?v=4" defer></script></body></html>'''
@@ -363,7 +364,7 @@ def page_home():
 <div><span class="label">A Proteus</span><h2>Quando a elétrica é bem feita, ninguém repara. Só sente o conforto, a segurança e a luz no lugar certo.</h2></div>
 <div class="intro-side"><p class="lead">Somos uma empresa de engenharia elétrica e sistemas de Campinas. Cuidamos de tudo o que passa pela parede: energia, iluminação, rede, câmeras, cerca elétrica, controle de acesso e automação.</p>
 <p style="margin-top:18px">Trabalhamos com critério técnico e cuidado com o acabamento: cabos dimensionados, quadros identificados, infraestrutura embutida e nada de fio aparente estragando o projeto.</p>
-<div class="facts"><div><b>{SINCE}</b><span>atendendo Campinas e região</span></div><div><b>{RATING}</b><span>nota no Google, {REVIEWS} avaliações</span></div><div><b>{len(services)}</b><span>especialidades sob um só responsável</span></div></div>
+<div class="facts"><div><b>{SINCE}</b><span>atendendo Campinas e região</span></div><div><b>{RATING}</b><span>nota no Google, {REVIEWS} avaliações</span></div><div><b>+{CHARGERS}</b><span>carregadores de carro elétrico instalados</span></div></div>
 </div></div></section>
 
 <section class="sec stone" id="servicos"><div class="wrap">
@@ -580,6 +581,28 @@ def page_about():
 {contact_section()}'''
     write("/sobre/", body + footer())
 
+def page_cases():
+    items = [("Início", "/"), ("Casos reais", "/casos/")]
+    arts, schemas = "", [org(), crumbs_schema(items)]
+    for k in CASES:
+        arts += (f'<h2 id="{k["id"]}">{E(k["title"])}</h2><p><strong>Serviço:</strong> <a href="{k["link"]}">{E(k["service"])}</a> · <strong>Local:</strong> {E(k["place"])}</p>'
+                 f'<h3>Situação</h3><p>{E(k["situation"])}</p><h3>O que fizemos</h3><p>{E(k["done"])}</p>'
+                 f'<h3>Resultado</h3><p>{E(k["result"])}</p><h3>Próximos passos</h3><p>{E(k["next"])}</p>')
+        schemas.append({"@context": "https://schema.org", "@type": "Article", "headline": k["title"], "url": BASE + "/casos/#" + k["id"],
+                        "author": {"@id": BASE + "/sobre/#engenheiro"}, "publisher": {"@id": BASE + "/#empresa"}, "about": k["service"],
+                        "contentLocation": {"@type": "Place", "name": k["place"]}})
+    W = wa("Olá, Proteus! Vi os casos reais no site e quero avaliar o meu prédio.")
+    body = head("Casos reais da Proteus: carregadores, estudo de carga e AVCB em Campinas",
+                f"Casos reais da Proteus em Campinas: estudos de carga para carregadores em condomínio e mais de {CHARGERS} carregadores de carro elétrico instalados.",
+                "/casos/", schemas=schemas) + header("casos")
+    body += page_hero(items, "Casos reais.", f"Obras e estudos feitos pela Proteus, com o que foi encontrado e o que foi decidido. Mais de {CHARGERS} carregadores de carro elétrico instalados em Campinas e região.")
+    body += f'''<section class="sec"><div class="wrap layout"><article class="prose">{arts}
+<p style="margin-top:28px">Os casos são publicados sem endereço nem nome do condomínio, para preservar os clientes.</p>
+</article><aside class="aside"><div class="box dark"><h3>Seu prédio comporta carregadores?</h3><p>O estudo de carga responde isso antes de qualquer obra.</p>
+<a class="btn wa" href="{W}" target="_blank" rel="noopener">{I["wa"]}Falar no WhatsApp</a></div>{condo_links()}</aside></div></section>
+{contact_section()}'''
+    write("/casos/", body + footer())
+
 def condo_links(exclude=None):
     out = "".join(f'<li><a href="/{c["slug"]}/">{E(c["short"])}</a></li>' for c in CONDO if c["slug"] != exclude)
     return f'<div class="box"><h3>Serviços para condomínios</h3><ul>{out}<li><a href="/">Página inicial da Proteus</a></li></ul></div>'
@@ -616,13 +639,21 @@ def page_condo(c):
     content = md(c["body"]).replace("<p>[[CTA]]</p>", cta).replace("<p>[[IMG]]</p>", fig)
     crea = ('<p class="crea-note"><strong>Responsabilidade técnica:</strong> todo serviço é executado sob responsabilidade de '
             f'engenheiro eletricista com registro no CREA, o <a href="/sobre/">Eng. {ENGINEER}</a>, com ART emitida para cada trabalho.</p>')
+    proof = ""
+    if c["slug"].startswith("instalacao-carregador"):
+        proof = (f'<div class="cta-band mid"><div><h2>Mais de {CHARGERS} carregadores instalados</h2><p>Em casas e condomínios de Campinas e região, '
+                 'cada um com circuito exclusivo e quadro de proteção. <a class="textlink" href="/casos/">Veja casos reais</a>.</p></div></div>')
+    for k in CASES:
+        if k["link"] == path:
+            proof += (f'<div class="box"><h3>Caso real: {E(k["place"])}</h3><p>{E(k["result"])}</p>'
+                      f'<p><a class="textlink" href="/casos/#{k["id"]}">Ler o caso completo</a></p></div>')
     region = '<p class="region">Atendemos em ' + ", ".join(cities[:-1]) + " e " + cities[-1] + ".</p>"
     body = head(c["title"], c["desc"], path, image=c["hero"]["src"], schemas=schemas) + header()
     body += page_hero(items, c["h1"], E(c["lead"]), c["hero"],
                       f'<a class="btn wa" href="{W}" target="_blank" rel="noopener">{I["wa"]}Pedir orçamento no WhatsApp</a>'
                       '<a class="btn line-light" href="#detalhes">Entender o serviço</a>')
     body += (f'<section class="sec" id="detalhes"><div class="wrap layout"><article class="prose">{content}{crea}'
-             f'<h2 id="perguntas-frequentes">Perguntas frequentes</h2>{faq_block(c["faqs"])}'
+             f'{proof}<h2 id="perguntas-frequentes">Perguntas frequentes</h2>{faq_block(c["faqs"])}'
              '<div class="cta-band"><div><h2>Vamos resolver isso?</h2><p>Atendimento em Campinas e região, com engenheiro responsável e ART.</p></div>'
              f'<a class="btn brass" href="{W}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>{region}</article>'
              '<aside class="aside"><div class="box dark"><h3>Orçamento rápido</h3><p>Envie fotos do quadro, da garagem ou do prédio. Respondemos com as próximas etapas.</p>'
@@ -638,6 +669,7 @@ def sitemap(has_works):
            [("/blog/", "0.7")] + [(f'/blog/{p["slug"]}/', "0.6") for p in POSTS_SORTED]
     if has_works: urls.insert(2, ("/trabalhos/", "0.7"))
     urls.insert(2, ("/sobre/", "0.7"))
+    urls.insert(2, ("/casos/", "0.8"))
     from datetime import date
     old = {}
     sm = SITE / "sitemap.xml"
@@ -674,6 +706,7 @@ def llms_txt():
 - Perfil no Google: {GOOGLE_MAPS}
 - Responsável técnico: engenheiro eletricista {ENGINEER} ([sobre a empresa]({BASE}/sobre/))
 - CNPJ: {CNPJ}
+- Carregadores de carro elétrico instalados: mais de {CHARGERS}
 
 ## Serviços principais
 
@@ -687,6 +720,7 @@ A Proteus atende condomínios com carregador de carro elétrico na garagem (Lei 
 
 ## Obras realizadas
 
+- [Casos reais]({BASE}/casos/): {' '.join(k['title'] + '. ' + k['result'] for k in CASES)}
 - [Obras e instalações]({BASE}/trabalhos/): fotos reais de carregadores, quadros de proteção, câmeras e infraestrutura executados pela equipe.
 
 ## Área de atendimento
@@ -708,6 +742,7 @@ if __name__ == "__main__":
     for p in POSTS: page_post(p)
     hw = page_works()
     page_about()
+    page_cases()
     n = sitemap(hw)
     llms_txt()
     print(f"ok: {n} páginas")

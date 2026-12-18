@@ -12,6 +12,7 @@ REVIEWS = "30"
 SINCE = "2019"
 ENGINEER = "Douglas Rafael da Silva"
 CNPJ = "27.884.002/0001-47"
+CHARGERS = "40"  # carregadores instalados (informado por Douglas em dez/2026: entre 40 e 50)
 GOOGLE_MAPS = "https://www.google.com/maps?cid=4970267274129801067"
 
 GROUPS = [
@@ -232,3 +233,16 @@ AREAS = [
         {"q": "Instalam carregador em condomínio em Indaiatuba?", "a": "Sim. Ajudamos também com a parte de autorização e definição do ponto de energia junto ao condomínio."},
      ]},
 ]
+
+# Casos reais (informados por Douglas). Não publicar endereço nem nome do condomínio.
+CASES = [{
+    "id": "estudo-de-carga-condominio-cambui",
+    "title": "Estudo de carga para carregadores individuais em condomínio no Cambuí",
+    "service": "Cálculo de demanda e estudo de carga",
+    "link": "/calculo-de-demanda-estudo-de-carga-campinas/",
+    "place": "Cambuí, Campinas",
+    "situation": "Um condomínio residencial no Cambuí queria liberar carregadores de carro elétrico individuais nas vagas dos moradores e precisava saber se a instalação elétrica existente comportava essa nova carga.",
+    "done": "Fizemos o cálculo de demanda e o estudo de carga da instalação elétrica do prédio.",
+    "result": "O estudo mostrou que é possível acrescentar os carregadores individuais sem pedir aumento de carga à CPFL e sem mudanças na instalação interna do prédio.",
+    "next": "Em 2027 entram as adequações exigidas pelo Corpo de Bombeiros para recarga em garagem (IT-41), como o quadro separado para os carregadores e os botões de desligamento de emergência, e depois a instalação dos carregadores.",
+}]

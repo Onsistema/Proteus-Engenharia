@@ -13,6 +13,7 @@
 - Perfil no Google: https://www.google.com/maps?cid=4970267274129801067
 - Responsável técnico: engenheiro eletricista Douglas Rafael da Silva ([sobre a empresa](https://proteusengenharia.com.br/sobre/))
 - CNPJ: 27.884.002/0001-47
+- Carregadores de carro elétrico instalados: mais de 40
 
 ## Serviços principais
 
@@ -29,6 +30,7 @@ A Proteus atende condomínios com carregador de carro elétrico na garagem (Lei 
 
 ## Obras realizadas
 
+- [Casos reais](https://proteusengenharia.com.br/casos/): Estudo de carga para carregadores individuais em condomínio no Cambuí. O estudo mostrou que é possível acrescentar os carregadores individuais sem pedir aumento de carga à CPFL e sem mudanças na instalação interna do prédio.
 - [Obras e instalações](https://proteusengenharia.com.br/trabalhos/): fotos reais de carregadores, quadros de proteção, câmeras e infraestrutura executados pela equipe.
 
 ## Área de atendimento
