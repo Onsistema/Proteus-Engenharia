@@ -10,6 +10,9 @@ FACEBOOK = "https://www.facebook.com/ProteusIeP"
 RATING = "4,8"
 REVIEWS = "30"
 SINCE = "2019"
+ENGINEER = "Douglas Rafael da Silva"
+CNPJ = "27.884.002/0001-47"
+GOOGLE_MAPS = "https://www.google.com/maps?cid=4970267274129801067"
 
 GROUPS = [
     ("ele", "Elétrica", "E"),

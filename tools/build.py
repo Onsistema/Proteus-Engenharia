@@ -115,7 +115,8 @@ def org():
         "@context": "https://schema.org", "@type": "Electrician", "@id": BASE + "/#empresa",
         "name": "Proteus Instalações e Projetos", "url": BASE + "/",
         "logo": BASE + "/assets/mark.svg", "image": BASE + "/assets/og.jpg",
-        "telephone": PHONE_E164, "email": "contato@proteusengenharia.com.br", "foundingDate": "2019-04",
+        "telephone": PHONE_E164, "email": "contato@proteusengenharia.com.br", "foundingDate": "2019-04", "taxID": CNPJ,
+        "founder": {"@id": BASE + "/sobre/#engenheiro"}, "employee": {"@id": BASE + "/sobre/#engenheiro"}, "hasMap": GOOGLE_MAPS,
         "description": "Engenharia elétrica, instalações, câmeras de segurança, controle de acesso, cerca elétrica, redes e carregadores para carro elétrico em Campinas e região.",
         "address": {"@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR"},
         "geo": {"@type": "GeoCoordinates", "latitude": -22.9056, "longitude": -47.0608},
@@ -124,9 +125,14 @@ def org():
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "19:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "12:00"}],
-        "sameAs": [INSTAGRAM, FACEBOOK],
+        "sameAs": [INSTAGRAM, FACEBOOK, GOOGLE_MAPS],
         "knowsAbout": [s["name"] for s in services],
     }
+
+def person():
+    return {"@context": "https://schema.org", "@type": "Person", "@id": BASE + "/sobre/#engenheiro", "name": ENGINEER,
+            "jobTitle": "Engenheiro eletricista", "worksFor": {"@id": BASE + "/#empresa"}, "url": BASE + "/sobre/",
+            "knowsAbout": ["Engenharia elétrica", "Carregadores para carro elétrico", "SPDA", "Instalações elétricas", "Segurança eletrônica"]}
 
 def crumbs_schema(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -173,6 +179,7 @@ def header(active=""):
 <nav class="nav" id="nav" aria-label="Principal">
 <div class="drop"><button type="button" aria-expanded="false" aria-controls="mega">Serviços {I["chev"]}</button><div class="mega" id="mega">{cols}<a class="all" href="/servicos/">Ver todos os serviços</a></div></div>
 <a href="/trabalhos/"{cur("trabalhos")}>Obras</a>
+<a href="/sobre/"{cur("sobre")}>Sobre</a>
 <a href="/#arquitetos">Arquitetos</a>
 <a href="/atendimento/"{cur("atendimento")}>Onde atendemos</a>
 <a href="/blog/"{cur("blog")}>Blog</a>
@@ -189,14 +196,15 @@ def footer(wa_text="Olá, Proteus! Encontrei vocês pelo site e gostaria de um o
     return f'''</main><footer class="foot"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="40" height="44"><span><b>Proteus</b><small>Instalações e Projetos</small></span></a>
-<p>Engenharia elétrica, segurança eletrônica e redes em Campinas e região, desde 2019. Atendimento no endereço do cliente.</p></div>
+<p>Engenharia elétrica, segurança eletrônica e redes em Campinas e região, desde 2019. Atendimento no endereço do cliente.</p>
+<p>Responsável técnico: <a href="/sobre/">Eng. eletricista {ENGINEER}</a><br>CNPJ {CNPJ}</p></div>
 <div><b>Serviços</b>{svc}<a href="/servicos/">Todos os serviços</a></div>
 <div><b>Onde atendemos</b>{ar}</div>
 <div><b>Contato</b><a href="{wa("Olá, Proteus!")}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a href="tel:{PHONE_E164}">Ligar</a><a href="mailto:contato@proteusengenharia.com.br">contato@proteusengenharia.com.br</a>
-<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a>
+<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a><a href="{GOOGLE_MAPS}" target="_blank" rel="noopener">Avaliações no Google</a>
 <span style="display:block;padding:4px 0">Seg a sex, 7h às 19h<br>Sáb, 9h às 12h</span></div>
 </div>
-<div class="foot-bottom"><span>© {YEAR} Proteus Instalações e Projetos · Campinas, SP</span><span><a href="/blog/">Blog</a> · <a href="/sitemap.xml">Mapa do site</a></span></div>
+<div class="foot-bottom"><span>© {YEAR} Proteus Instalações e Projetos · Campinas, SP</span><span><a href="/sobre/">Sobre</a> · <a href="/blog/">Blog</a> · <a href="/sitemap.xml">Mapa do site</a></span></div>
 </div></footer>
 <a class="wa-float" href="{wa(wa_text)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">{I["wa"]}<span>WhatsApp</span></a>
 <script src="/assets/site.js?v=4" defer></script></body></html>'''
@@ -521,12 +529,12 @@ def page_post(p):
     dtxt = f"{d.day} de {months[d.month-1]} de {d.year}"
     schema = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
               "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "pt-BR", "mainEntityOfPage": BASE + path,
-              "image": BASE + cover["src"], "author": {"@type": "Organization", "name": "Proteus Instalações e Projetos", "url": BASE + "/"},
+              "image": BASE + cover["src"], "author": {"@type": "Person", "@id": BASE + "/sobre/#engenheiro", "name": ENGINEER, "jobTitle": "Engenheiro eletricista", "url": BASE + "/sobre/"},
               "publisher": {"@id": BASE + "/#empresa"}}
     others = [x for x in POSTS_SORTED if x["slug"] != p["slug"]][:3]
     body = head(p["title"] + " | Proteus", p["desc"], path, image=cover["src"], schemas=[org(), crumbs_schema(items), schema], og_type="article") + header("blog")
     body += f'''<header class="article-head"><div class="wrap">{breadcrumb_html(items)}
-<h1>{E(p["title"])}</h1><div class="meta"><span>{p["cat"]}</span><span>{dtxt}</span><span>{p["read"]} min de leitura</span><span>Por Proteus Instalações e Projetos</span></div></div></header>
+<h1>{E(p["title"])}</h1><div class="meta"><span>{p["cat"]}</span><span>{dtxt}</span><span>{p["read"]} min de leitura</span><span>Por <a href="/sobre/">Eng. {ENGINEER}</a></span></div></div></header>
 <figure class="article-cover">{img_tag(cover, eager=True, w=1800, h=686)}</figure>
 <section class="sec" style="padding-top:72px"><div class="wrap layout"><article class="prose">{content}
 <div class="cta-band"><div><h2>Quer ajuda com isso?</h2><p>Envie fotos ou o projeto pelo WhatsApp. Respondemos com as próximas etapas.</p></div>
@@ -545,6 +553,32 @@ def page_works():
     body += f'<section class="sec"><div class="wrap">{works_grid()}</div></section>{contact_section()}'
     write("/trabalhos/", body + footer())
     return True
+
+def page_about():
+    items = [("Início", "/"), ("Sobre", "/sobre/")]
+    W = wa("Olá, Douglas! Encontrei a Proteus pelo site e gostaria de um orçamento.")
+    about = {"@context": "https://schema.org", "@type": "AboutPage", "url": BASE + "/sobre/", "about": {"@id": BASE + "/#empresa"}}
+    body = head("Sobre a Proteus: engenharia elétrica em Campinas desde 2019",
+                f"Proteus: engenharia elétrica em Campinas desde 2019, com o engenheiro eletricista {ENGINEER} como responsável técnico.",
+                "/sobre/", schemas=[org(), person(), about, crumbs_schema(items)]) + header("sobre")
+    body += page_hero(items, "Sobre a Proteus.", f"Engenharia elétrica em Campinas e região desde {SINCE}, com engenheiro responsável em cada obra.", hi("projeto2"),
+                      f'<a class="btn brass" href="{W}" target="_blank" rel="noopener">Falar com o engenheiro</a>')
+    body += f'''<section class="sec"><div class="wrap layout"><article class="prose">
+<h2>Quem somos</h2>
+<p>A Proteus Instalações e Projetos é uma empresa de engenharia elétrica de Campinas. Desde {SINCE}, cuida de tudo o que passa pela parede de casas, condomínios e empresas: energia, carregadores para carro elétrico, iluminação, rede, câmeras, cerca elétrica, controle de acesso e automação.</p>
+<p>Para condomínios, fazemos a parte técnica que o síndico precisa ter em dia: laudo de SPDA (para-raios), atestado elétrico para o AVCB, cálculo de demanda e a infraestrutura de recarga de carros elétricos na garagem.</p>
+<h2>Responsável técnico</h2>
+<p>Os serviços da Proteus são executados sob responsabilidade do engenheiro eletricista <strong>{ENGINEER}</strong>, com registro no CREA e ART emitida para cada trabalho.</p>
+<h2>Como trabalhamos</h2>
+<ul><li>Primeiro entendemos o que você precisa, por fotos, plantas ou visita técnica.</li><li>Você recebe o escopo, os materiais, o prazo e o valor antes de qualquer obra começar.</li><li>Instalamos, testamos e entregamos tudo identificado, com a documentação técnica.</li></ul>
+<h2>Onde atendemos</h2>
+<p>No endereço do cliente ou na obra, em Campinas, Valinhos, Vinhedo, Paulínia, Sumaré, Hortolândia, Indaiatuba e região. Não temos loja física.</p>
+<h2>Dados da empresa</h2>
+<ul><li>Proteus Instalações e Projetos</li><li>CNPJ {CNPJ}</li><li>WhatsApp e telefone: {PHONE}</li><li>E-mail: contato@proteusengenharia.com.br</li><li>Segunda a sexta, 7h às 19h; sábado, 9h às 12h</li><li><a href="{GOOGLE_MAPS}" target="_blank" rel="noopener">Nota {RATING} no Google, com {REVIEWS} avaliações</a></li></ul>
+</article><aside class="aside"><div class="box dark"><h3>Vamos conversar?</h3><p>Envie fotos, plantas ou uma descrição rápida. Respondemos com as próximas etapas.</p>
+<a class="btn wa" href="{W}" target="_blank" rel="noopener">{I["wa"]}Falar no WhatsApp</a></div>{condo_links()}</aside></div></section>
+{contact_section()}'''
+    write("/sobre/", body + footer())
 
 def condo_links(exclude=None):
     out = "".join(f'<li><a href="/{c["slug"]}/">{E(c["short"])}</a></li>' for c in CONDO if c["slug"] != exclude)
@@ -581,7 +615,7 @@ def page_condo(c):
                f'<div class="ev-gallery">{figs}</div>')
     content = md(c["body"]).replace("<p>[[CTA]]</p>", cta).replace("<p>[[IMG]]</p>", fig)
     crea = ('<p class="crea-note"><strong>Responsabilidade técnica:</strong> todo serviço é executado sob responsabilidade de '
-            'engenheiro eletricista com registro no CREA, com ART emitida para cada trabalho.</p>')
+            f'engenheiro eletricista com registro no CREA, o <a href="/sobre/">Eng. {ENGINEER}</a>, com ART emitida para cada trabalho.</p>')
     region = '<p class="region">Atendemos em ' + ", ".join(cities[:-1]) + " e " + cities[-1] + ".</p>"
     body = head(c["title"], c["desc"], path, image=c["hero"]["src"], schemas=schemas) + header()
     body += page_hero(items, c["h1"], E(c["lead"]), c["hero"],
@@ -603,6 +637,7 @@ def sitemap(has_works):
            [("/atendimento/", "0.7")] + [(f'/atendimento/{a["slug"]}/', "0.8") for a in AREAS] + \
            [("/blog/", "0.7")] + [(f'/blog/{p["slug"]}/', "0.6") for p in POSTS_SORTED]
     if has_works: urls.insert(2, ("/trabalhos/", "0.7"))
+    urls.insert(2, ("/sobre/", "0.7"))
     from datetime import date
     old = {}
     sm = SITE / "sitemap.xml"
@@ -636,6 +671,9 @@ def llms_txt():
 - Atendimento no local do cliente ou na obra (sem loja física)
 - Avaliação no Google: {RATING} ({REVIEWS} avaliações)
 - Instagram: {INSTAGRAM}
+- Perfil no Google: {GOOGLE_MAPS}
+- Responsável técnico: engenheiro eletricista {ENGINEER} ([sobre a empresa]({BASE}/sobre/))
+- CNPJ: {CNPJ}
 
 ## Serviços principais
 
@@ -669,6 +707,7 @@ if __name__ == "__main__":
     for a in AREAS: page_area(a)
     for p in POSTS: page_post(p)
     hw = page_works()
+    page_about()
     n = sitemap(hw)
     llms_txt()
     print(f"ok: {n} páginas")
