@@ -80,7 +80,7 @@ NEW_SERVICES = [{
 AREAS = [
     {"slug": "campinas", "name": "Campinas", "kind": "cidade",
      "title": "Eletricista, câmeras e segurança eletrônica em Campinas | Proteus",
-     "desc": "Engenheiro eletricista em Campinas: instalações elétricas, câmeras de segurança, controle de acesso, cerca elétrica, redes e carregador veicular. Atendimento no local.",
+     "desc": "Engenheiro eletricista em Campinas: instalações elétricas, carregador veicular, câmeras, controle de acesso e cerca elétrica. Atendimento no seu endereço.",
      "h1": "Instalações elétricas e segurança eletrônica em Campinas.",
      "lead": "A Proteus atende Campinas desde 2019, no endereço do cliente: casas, apartamentos, condomínios, lojas, clínicas e empresas.",
      "body": [
@@ -155,7 +155,7 @@ AREAS = [
      ]},
     {"slug": "paulinia", "name": "Paulínia", "kind": "cidade",
      "title": "Eletricista industrial, câmeras e redes em Paulínia | Proteus",
-     "desc": "Eletricista industrial, instalações elétricas, câmeras, controle de acesso e cabeamento de rede em Paulínia (SP). Atendimento para empresas, casas e condomínios.",
+     "desc": "Eletricista industrial, instalações elétricas, câmeras, controle de acesso e redes em Paulínia (SP). Atendimento para empresas, casas e condomínios.",
      "h1": "Instalações elétricas, segurança e redes em Paulínia.",
      "lead": "Paulínia combina polo industrial e bairros residenciais em crescimento. Atendemos as duas frentes: empresas e galpões, casas e condomínios.",
      "body": [

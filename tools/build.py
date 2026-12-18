@@ -56,7 +56,7 @@ ALTS = {"hero": "Fachada de casa moderna iluminada à noite", "hero2": "Entrada 
 
 def hi(key):
     n = IMG.get(key, key)
-    return {"src": f"/img/{n}.jpg", "alt": ALTS.get(n, ""), "real": False}
+    return {"src": f"/img/{n}.webp", "alt": ALTS.get(n, ""), "real": False}
 
 def photo(key, fallback_slug=None):
     """Foto de alta resolução se houver; senão foto real; senão a ilustrativa."""
@@ -118,6 +118,7 @@ def org():
         "telephone": PHONE_E164, "email": "contato@proteusengenharia.com.br", "foundingDate": "2019-04",
         "description": "Engenharia elétrica, instalações, câmeras de segurança, controle de acesso, cerca elétrica, redes e carregadores para carro elétrico em Campinas e região.",
         "address": {"@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR"},
+        "geo": {"@type": "GeoCoordinates", "latitude": -22.9056, "longitude": -47.0608},
         "areaServed": [{"@type": "City", "name": n} for n in ["Campinas", "Valinhos", "Vinhedo", "Paulínia", "Sumaré", "Hortolândia", "Indaiatuba"]] +
                       [{"@type": "Place", "name": f"{n}, Campinas"} for n in ["Cambuí", "Barão Geraldo", "Taquaral"]],
         "openingHoursSpecification": [
@@ -237,9 +238,13 @@ def img_tag(p, cls="", eager=False, w=800, h=600):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="{p["src"]}" alt="{E(p["alt"])}" width="{w}" height="{h}" {load}{" class=%s" % cls if cls else ""}>'
 
+CHANGED = set()  # páginas cujo HTML mudou neste build (para o lastmod do sitemap)
+
 def write(path, content):
     out = SITE / path.strip("/") / "index.html" if not path.endswith(".xml") and not path.endswith(".txt") else SITE / path.strip("/")
     out.parent.mkdir(parents=True, exist_ok=True)
+    if not out.exists() or out.read_text(encoding="utf-8") != content:
+        CHANGED.add(path)
     out.write_text(content, encoding="utf-8")
 
 # ---------- markdown mínimo ----------
@@ -335,7 +340,7 @@ def page_home():
     schemas = [org(), faq_schema(home_faqs), {"@context": "https://schema.org", "@type": "WebSite", "name": "Proteus Instalações e Projetos", "url": BASE + "/"}]
     W = wa("Olá, Proteus! Gostaria de um orçamento.")
     body = head("Engenharia elétrica, cerca elétrica e segurança em Campinas | Proteus",
-                "Engenharia elétrica, iluminação, cerca elétrica, câmeras, controle de acesso, automação e carregador para carro elétrico em Campinas e região. Parceira de arquitetos e construtoras.",
+                "Engenharia elétrica em Campinas: carregador de carro elétrico, laudo SPDA, atestado para AVCB, cerca elétrica e câmeras. Engenheiro com CREA e ART.",
                 "/", schemas=schemas, body="home") + header()
     body += f'''<section class="hero"><div class="hero-bg">{img_tag(hi("hero"), eager=True, w=2000, h=1333)}</div>
 <div class="hero-in"><div class="wrap">
@@ -455,7 +460,7 @@ def page_service(s):
 def page_services_index():
     items = [("Início", "/"), ("Serviços", "/servicos/")]
     body = head("Serviços de engenharia elétrica, segurança e automação em Campinas | Proteus",
-                "Instalações e manutenção elétrica, iluminação, carregador veicular, cerca elétrica, câmeras, controle de acesso, alarme de incêndio, redes e automação em Campinas e região.",
+                "Serviços da Proteus em Campinas: instalações elétricas, carregador veicular, cerca elétrica, câmeras, controle de acesso, redes e automação, com ART.",
                 "/servicos/", schemas=[org(), crumbs_schema(items)]) + header()
     body += page_hero(items, "Especialidades.", f"{len(services)} serviços em três disciplinas, planejados para funcionar juntos.")
     body += f'<section class="sec"><div class="wrap">{discipline_cards()}</div></section>{contact_section()}'
@@ -483,7 +488,7 @@ def page_area(a):
 def page_areas_index():
     items = [("Início", "/"), ("Onde atendemos", "/atendimento/")]
     body = head("Onde a Proteus atende: Campinas, Valinhos, Vinhedo, Sumaré, Hortolândia, Indaiatuba e região",
-                "A Proteus atende no endereço do cliente em Campinas (Cambuí, Barão Geraldo, Taquaral e demais bairros), Valinhos, Vinhedo, Paulínia, Sumaré, Hortolândia e Indaiatuba.",
+                "Atendimento no endereço do cliente em Campinas (Cambuí, Barão Geraldo, Taquaral), Valinhos, Vinhedo, Paulínia, Sumaré, Hortolândia e Indaiatuba.",
                 "/atendimento/", schemas=[org(), crumbs_schema(items)]) + header("atendimento")
     body += page_hero(items, "Onde atendemos.", "Todo atendimento é feito no endereço do cliente ou na obra.", hi("pool"))
     body += f'''<section class="sec"><div class="wrap"><div class="areas">{area_cards([a["slug"] for a in AREAS])}</div>
@@ -496,7 +501,7 @@ def page_blog_index():
     schema = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog da Proteus", "url": BASE + "/blog/",
               "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": BASE + f'/blog/{p["slug"]}/', "datePublished": p["date"]} for p in POSTS_SORTED]}
     body = head("Blog da Proteus: elétrica, segurança eletrônica e automação",
-                "Guias práticos sobre instalação elétrica, cerca elétrica, câmeras, controle de acesso, carregador de carro elétrico e redes, escritos por engenheiro eletricista.",
+                "Guias práticos sobre instalação elétrica, carregador de carro elétrico, cerca elétrica, câmeras e controle de acesso, escritos por engenheiro eletricista.",
                 "/blog/", schemas=[org(), crumbs_schema(items), schema]) + header("blog")
     body += page_hero(items, "Blog.", "Guias práticos para decidir melhor antes de contratar: preço, normas, tecnologia e manutenção.")
     body += f'<section class="sec"><div class="wrap">{post_cards(POSTS_SORTED)}</div></section>{contact_section()}'
@@ -534,7 +539,7 @@ def page_works():
     if not WORKS: return False
     items = [("Início", "/"), ("Obras", "/trabalhos/")]
     body = head("Obras e instalações da Proteus em Campinas e região",
-                "Registros de instalações feitas pela Proteus: carregadores de carro elétrico, câmeras, controle de acesso, automação, iluminação, alarmes e elétrica em Campinas e região.",
+                "Fotos reais de obras da Proteus em Campinas e região: carregadores de carro elétrico, quadros de proteção, câmeras, controle de acesso e automação.",
                 "/trabalhos/", schemas=[org(), crumbs_schema(items)]) + header("trabalhos")
     body += page_hero(items, "Obras.", f'Registros feitos pela equipe durante as instalações. Tem mais no nosso <a class="textlink" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>.')
     body += f'<section class="sec"><div class="wrap">{works_grid()}</div></section>{contact_section()}'
@@ -598,11 +603,63 @@ def sitemap(has_works):
            [("/atendimento/", "0.7")] + [(f'/atendimento/{a["slug"]}/', "0.8") for a in AREAS] + \
            [("/blog/", "0.7")] + [(f'/blog/{p["slug"]}/', "0.6") for p in POSTS_SORTED]
     if has_works: urls.insert(2, ("/trabalhos/", "0.7"))
+    from datetime import date
+    old = {}
+    sm = SITE / "sitemap.xml"
+    if sm.exists():
+        old = dict(re.findall(r"<loc>" + re.escape(BASE) + r"(.*?)</loc><lastmod>(.*?)</lastmod>", sm.read_text(encoding="utf-8")))
+    today = date.today().isoformat()
+    lm = lambda u: today if (u in CHANGED or u not in old) else old[u]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-          "".join(f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-07</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
+          "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{lm(u)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(xml, encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     return len(urls)
+
+def llms_txt():
+    """llms.txt: resumo da empresa em texto puro para buscadores de IA."""
+    cities = "Campinas, Valinhos, Vinhedo, Paulínia, Sumaré, Hortolândia, Indaiatuba"
+    condo = "\n".join(f'- [{c["short"]} em Campinas]({BASE}/{c["slug"]}/): {c["desc"]}' for c in CONDO)
+    cerca = SV["cerca-eletrica"]
+    outros = ", ".join(s["short"][0].lower() + s["short"][1:] for s in services if s["slug"] not in ("cerca-eletrica", "carregador-veicular"))
+    posts = "\n".join(f'- [{p["title"]}]({BASE}/blog/{p["slug"]}/)' for p in POSTS_SORTED)
+    areas = "\n".join(f'- [{a["name"]}]({BASE}/atendimento/{a["slug"]}/)' for a in AREAS)
+    txt = f"""# Proteus Instalações e Projetos
+
+> Empresa de engenharia elétrica de Campinas/SP, desde {SINCE}. Instalação de carregadores para carro elétrico (wallbox) em casas e condomínios, laudo de SPDA (para-raios), atestado elétrico para AVCB, cálculo de demanda e estudo de carga, cerca elétrica, câmeras de segurança, controle de acesso, instalações elétricas e automação. Serviços sob responsabilidade de engenheiro eletricista com registro no CREA, com ART. Atendimento no endereço do cliente em {cities} e região.
+
+## Contato
+
+- WhatsApp e telefone: {PHONE}
+- E-mail: contato@proteusengenharia.com.br
+- Horário: segunda a sexta, 7h às 19h; sábado, 9h às 12h
+- Atendimento no local do cliente ou na obra (sem loja física)
+- Avaliação no Google: {RATING} ({REVIEWS} avaliações)
+- Instagram: {INSTAGRAM}
+
+## Serviços principais
+
+{condo}
+- [Cerca elétrica em Campinas]({BASE}/servicos/cerca-eletrica/): {cerca["desc"]}
+- [Todos os serviços]({BASE}/servicos/): também {outros}.
+
+## Para síndicos e administradoras
+
+A Proteus atende condomínios com carregador de carro elétrico na garagem (Lei 18.403/2026 e IT-41 do Corpo de Bombeiros), atestado elétrico para AVCB, laudo de SPDA conforme a NBR 5419:2026 e cálculo de demanda, com ART e documentação para assembleia e vistoria.
+
+## Obras realizadas
+
+- [Obras e instalações]({BASE}/trabalhos/): fotos reais de carregadores, quadros de proteção, câmeras e infraestrutura executados pela equipe.
+
+## Área de atendimento
+
+{areas}
+
+## Blog
+
+{posts}
+"""
+    (SITE / "llms.txt").write_text(txt, encoding="utf-8")
 
 if __name__ == "__main__":
     page_home(); page_services_index(); page_areas_index(); page_blog_index()
@@ -613,4 +670,5 @@ if __name__ == "__main__":
     for p in POSTS: page_post(p)
     hw = page_works()
     n = sitemap(hw)
+    llms_txt()
     print(f"ok: {n} páginas")
